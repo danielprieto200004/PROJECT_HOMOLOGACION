@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SymbioTIC — Pitch v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;600;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --g-blue:#4285F4;--g-red:#EA4335;--g-yellow:#FBBC04;--g-green:#34A853;
+  --ink:#09090F;--ink2:#111119;--ink3:#191922;
+  --surf:#1E1E2C;--surf2:#262636;
+  --txt:#F0F0FA;--txt2:#8888AA;--txt3:#44446A;
+  --sans:'Manrope',sans-serif;--mono:'Space Mono',monospace;--google:'Google Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+body{background:var(--ink);color:var(--txt);font-family:var(--sans);overflow-x:hidden}
+
+/* SNAP */
+section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:100px 80px 80px;position:relative;overflow:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:16px 56px;background:rgba(9,9,15,.9);backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.05)}
+.nav-brand{font-family:var(--google);font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:10px}
+.g-pip{border-radius:50%}
+.nav-pips{display:flex;gap:5px;align-items:center}
+.nav-right a{background:var(--g-blue);color:#fff;padding:8px 20px;border-radius:6px;font-size:.82rem;font-weight:600;text-decoration:none;transition:opacity .2s}
+.nav-right a:hover{opacity:.85}
+
+/* PROGRESS BAR */
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--g-blue),var(--g-green));z-index:1000;transition:width .3s ease}
+
+/* SLIDE COUNTER */
+.slide-counter{position:fixed;bottom:32px;right:48px;z-index:100;display:flex;flex-direction:column;gap:8px}
+.sc-dot{width:8px;height:8px;border-radius:50%;background:var(--txt3);cursor:pointer;transition:all .3s}
+.sc-dot.active{background:var(--g-blue);transform:scale(1.4)}
+
+/* TYPOGRAPHY */
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:4px;color:var(--g-blue);text-transform:uppercase;margin-bottom:20px;display:block}
+.g-bar-line{height:3px;border-radius:2px;display:flex;overflow:hidden;margin-bottom:40px;max-width:260px}
+.g-bar-line span{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(66,133,244,.1);border:1px solid rgba(66,133,244,.25);color:var(--g-blue);padding:7px 16px;border-radius:100px;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes blink{0%,60%,100%{opacity:.2;transform:scale(.8)}30%{opacity:1;transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes slideParticle{from{left:-80px}to{left:calc(100% + 80px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(66,133,244,.2)}50%{box-shadow:0 0 50px rgba(66,133,244,.45)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.05s}.d2{transition-delay:.15s}.d3{transition-delay:.25s}.d4{transition-delay:.35s}
+
+/* BUTTONS */
+.btn-p{background:var(--g-blue);color:#fff;padding:16px 36px;border-radius:8px;font-size:1.1rem;font-weight:700;text-decoration:none;transition:all .25s;display:inline-flex;align-items:center;gap:10px}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(66,133,244,.35)}
+.btn-g{background:transparent;color:var(--txt);padding:16px 36px;border-radius:8px;font-size:1.1rem;font-weight:600;border:1px solid rgba(255,255,255,.14);text-decoration:none;transition:all .25s;display:inline-flex;align-items:center;gap:10px}
+.btn-g:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.3)}
+
+/* ══════════ §1 HERO ══════════ */
+#hero{background:var(--ink);justify-content:flex-end;padding-bottom:96px}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hb-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(66,133,244,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(66,133,244,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 30%,transparent 100%)}
+.hb-glow1{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(66,133,244,.1),transparent 70%);top:-300px;right:-150px}
+.hb-glow2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(52,168,83,.07),transparent 70%);bottom:-100px;left:50px}
+.hero-content{position:relative;z-index:2;max-width:1100px}
+.hero-pre{margin-bottom:36px;animation:fadeUp .7s ease both}
+.hero-title{font-family:var(--google);font-size:clamp(4rem,9vw,8rem);font-weight:700;line-height:.95;letter-spacing:-4px;margin-bottom:24px;animation:fadeUp .7s .1s ease both}
+.hero-title .t-blue{color:var(--g-blue)}
+.hero-title .t-green{color:var(--g-green)}
+.hero-title .t-dim{color:var(--txt2)}
+.hero-sub{font-size:clamp(1.1rem,2.2vw,1.4rem);color:var(--txt2);line-height:1.7;max-width:600px;margin-bottom:52px;font-weight:300;animation:fadeUp .7s .2s ease both}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .7s .3s ease both}
+
+/* ══════════ §2 OPORTUNIDAD ══════════ */
+#oportunidad{background:var(--ink2)}
+.oport-layout{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center}
+.oport-left{}
+.oport-title{font-family:var(--google);font-size:clamp(2.8rem,5.5vw,5rem);font-weight:700;letter-spacing:-3px;line-height:1;margin-bottom:32px}
+.oport-title .ot-blue{color:var(--g-blue)}
+.oport-title .ot-green{color:var(--g-green)}
+.oport-body{font-size:clamp(1.1rem,1.8vw,1.35rem);color:var(--txt2);line-height:1.8;margin-bottom:40px;font-weight:300}
+.oport-highlight{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:700;color:var(--txt);line-height:1.5;border-left:4px solid var(--g-blue);padding-left:24px;margin-bottom:48px}
+.format-badges{display:flex;flex-direction:column;gap:14px}
+.format-badge{display:flex;align-items:center;gap:16px;background:var(--surf);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:20px 24px;transition:all .3s;cursor:default}
+.format-badge:hover{border-color:rgba(66,133,244,.4);transform:translateX(6px)}
+.fb-bar{width:4px;border-radius:2px;align-self:stretch;flex-shrink:0}
+.fb-name{font-size:1.05rem;font-weight:800}
+.fb-desc{font-size:1.14rem;color:var(--txt2);margin-top:2px}
+.fb-tag{font-family:var(--mono);font-size:.62rem;letter-spacing:1.5px;color:var(--txt3);text-transform:uppercase;margin-left:auto;flex-shrink:0}
+
+/* OPPORTUNITY VISUAL */
+.oport-right{}
+.oport-card{background:var(--surf);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:36px;position:relative;overflow:hidden}
+.oc-title{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.oc-sub{font-size:1.15rem;color:var(--txt2);line-height:1.6;margin-bottom:28px}
+.oc-flow{display:flex;flex-direction:column;gap:14px}
+.oc-step{display:flex;gap:14px;align-items:flex-start}
+.oc-step-num{font-family:var(--mono);font-size:.65rem;color:var(--g-blue);background:rgba(66,133,244,.1);border-radius:6px;padding:4px 8px;flex-shrink:0;margin-top:2px}
+.oc-step-text{font-size:1.16rem;color:var(--txt2);line-height:1.5}
+.oc-step-text strong{color:var(--txt);font-weight:700}
+.oc-gemini-note{margin-top:24px;padding:16px 20px;background:rgba(66,133,244,.08);border:1px solid rgba(66,133,244,.2);border-radius:12px}
+.ogn-label{font-family:var(--mono);font-size:1rem;letter-spacing:2px;color:var(--g-blue);margin-bottom:6px}
+.ogn-text{font-size:1.13rem;color:var(--txt2);line-height:1.5}
+.ogn-text strong{color:var(--g-blue)}
+
+/* ══════════ §3 SOLUCIÓN IDE ══════════ */
+#solucion{background:var(--ink);padding:80px 48px}
+.sol-header{text-align:center;margin-bottom:56px}
+.sol-title{font-family:var(--google);font-size:clamp(2.8rem,6vw,5.5rem);font-weight:700;letter-spacing:-3px;line-height:1;margin-bottom:20px}
+.sol-title .st-blue{color:var(--g-blue)}
+.sol-title .st-green{color:var(--g-green)}
+.sol-sub-text{font-size:clamp(1rem,1.8vw,1.2rem);color:var(--txt2);max-width:620px;margin:0 auto;line-height:1.7}
+
+/* IDE MOCKUP */
+.ide-wrap{position:relative;max-width:1200px;width:100%;margin:0 auto;animation:floatY 7s ease-in-out infinite,glow 4s ease-in-out infinite}
+.ide-frame{background:var(--ink3);border-radius:22px;border:1px solid rgba(255,255,255,.1);overflow:hidden;box-shadow:0 60px 120px rgba(0,0,0,.7)}
+.ide-bar{background:var(--surf2);padding:14px 20px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.wm{width:13px;height:13px;border-radius:50%}
+.ide-bar-title{font-family:var(--mono);font-size:.73rem;color:var(--txt3);margin-left:12px;flex:1}
+.ide-bar-badge{font-family:var(--mono);font-size:.65rem;color:var(--g-green);background:rgba(52,168,83,.1);padding:3px 10px;border-radius:100px;display:flex;align-items:center;gap:5px}
+.ide-bar-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--g-green);animation:pulse 1.5s infinite}
+.ide-body{display:grid;grid-template-columns:190px 1fr 270px;height:460px}
+
+/* Sidebar */
+.ide-sidebar{background:rgba(0,0,0,.25);border-right:1px solid rgba(255,255,255,.05);padding:14px 0;overflow:hidden}
+.ids-sec{padding:10px 16px 5px;font-family:var(--mono);font-size:.58rem;color:var(--txt3);letter-spacing:2.5px;text-transform:uppercase}
+.ids-file{padding:7px 16px;font-family:var(--mono);font-size:.7rem;color:var(--txt3);display:flex;align-items:center;gap:9px;cursor:pointer;transition:all .15s}
+.ids-file:hover,.ids-file.act{background:rgba(66,133,244,.1);color:var(--txt)}
+.ids-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ids-bar{height:2px;background:rgba(255,255,255,.04);margin:3px 16px;border-radius:1px;overflow:hidden}
+.ids-fill{height:100%;border-radius:1px}
+
+/* Editor */
+.ide-editor{padding:28px 32px;position:relative;overflow:hidden}
+.particles{position:absolute;top:0;left:0;right:0;height:3px;overflow:hidden}
+.p-line{position:absolute;height:100%;width:80px;animation:slideParticle 2.2s linear infinite}
+.doc-page{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:28px;height:100%}
+.doc-hdr{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.doc-logo{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--g-blue),var(--g-green));flex-shrink:0}
+.doc-fmt{font-family:var(--mono);font-size:.63rem;color:var(--g-blue);background:rgba(66,133,244,.1);padding:3px 8px;border-radius:4px}
+.doc-fmt-sub{font-family:var(--mono);font-size:.56rem;color:var(--txt3);margin-top:2px}
+.doc-title{height:15px;border-radius:4px;margin-bottom:10px;position:relative;overflow:hidden}
+.doc-title.typing::after{content:'';position:absolute;top:0;right:0;bottom:0;width:2px;background:var(--g-blue);animation:pulse .9s infinite}
+.doc-ln{height:7px;border-radius:3px;margin-bottom:7px}
+.doc-sec{font-family:var(--mono);font-size:.58rem;color:var(--txt3);letter-spacing:2px;text-transform:uppercase;margin:16px 0 10px}
+.doc-field{background:rgba(66,133,244,.04);border:1px solid rgba(66,133,244,.1);border-radius:8px;padding:11px 14px;margin-bottom:9px}
+.doc-fl{font-family:var(--mono);font-size:.56rem;color:var(--g-blue);margin-bottom:5px;letter-spacing:1px}
+.doc-fc{height:6px;border-radius:3px;transition:width 2.5s ease}
+.ai-cursor{display:inline-block;width:7px;height:14px;background:var(--g-green);animation:pulse .8s infinite;border-radius:2px;vertical-align:middle;margin-left:4px}
+.doc-score{margin-top:14px;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.63rem}
+.ds-dot{width:7px;height:7px;border-radius:50%;background:var(--g-green);animation:pulse 1.5s infinite}
+
+/* Chat */
+.ide-chat{background:rgba(0,0,0,.22);border-left:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column}
+.chat-hdr{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:10px}
+.chat-avatar{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--g-blue),var(--g-green));display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.7rem;font-weight:700;color:#fff}
+.chat-name{font-size:.82rem;font-weight:700}
+.chat-status{font-family:var(--mono);font-size:.62rem;color:var(--g-green);display:flex;align-items:center;gap:5px}
+.chat-status::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--g-green);animation:pulse 1.5s infinite}
+.chat-msgs{flex:1;padding:14px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.msg{padding:10px 13px;border-radius:11px;font-size:.8rem;line-height:1.55;max-width:92%}
+.msg.u{background:rgba(66,133,244,.14);border-bottom-right-radius:3px;align-self:flex-end;color:var(--txt)}
+.msg.a{background:rgba(52,168,83,.09);border-bottom-left-radius:3px;align-self:flex-start;color:var(--txt2)}
+.msg.a strong{color:var(--g-green);display:block;font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+.typing{display:flex;gap:4px;padding:11px 14px;align-self:flex-start}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--g-green);animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+.chat-input{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);display:flex;gap:8px}
+.ci-fake{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:8px 11px;font-family:var(--mono);font-size:.63rem;color:var(--txt3)}
+.ci-btn{width:32px;height:32px;background:var(--g-blue);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ci-btn svg{width:13px;height:13px;fill:#fff}
+
+/* TECH TIMELINE inside solution */
+.tech-story{max-width:1200px;width:100%;margin:32px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ts-card{background:var(--surf);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:20px;position:relative;overflow:hidden;transition:all .25s}
+.ts-card:hover{border-color:rgba(255,255,255,.15);transform:translateY(-3px)}
+.ts-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+.ts-card.tc1::before{background:var(--g-blue)}
+.ts-card.tc2::before{background:var(--g-green)}
+.ts-card.tc3::before{background:var(--g-yellow)}
+.ts-card.tc4::before{background:var(--g-red)}
+.ts-phase{font-family:var(--mono);font-size:.9rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.tc1 .ts-phase{color:var(--g-blue)}
+.tc2 .ts-phase{color:var(--g-green)}
+.tc3 .ts-phase{color:var(--g-yellow)}
+.tc4 .ts-phase{color:var(--g-red)}
+.ts-tool{font-size:1.18rem;font-weight:800;margin-bottom:6px}
+.ts-desc{font-size:1.07rem;color:var(--txt2);line-height:1.55}
+
+/* ══════════ §4 EQUIPO + DALE ══════════ */
+#equipo{background:var(--ink2)}
+.equipo-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.eq-title{font-family:var(--google);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:700;letter-spacing:-2.5px;line-height:.98;margin-bottom:20px}
+.eq-sub{font-size:clamp(1rem,1.8vw,1.2rem);color:var(--txt2);line-height:1.7;margin-bottom:36px;font-weight:300}
+.team-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tc{background:var(--surf);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:22px;transition:all .25s}
+.tc:hover{border-color:rgba(255,255,255,.14);transform:translateY(-3px)}
+.tc-av{width:48px;height:48px;border-radius:12px;margin-bottom:13px;display:flex;align-items:center;justify-content:center;font-family:var(--google);font-size:1.1rem;font-weight:900}
+.tc-name{font-size:1.15rem;font-weight:800;margin-bottom:2px}
+.tc-role{font-family:var(--mono);font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.tc-bio{font-size:1rem;color:var(--txt2);line-height:1.55}
+
+/* DALE */
+.dale-wrap{background:linear-gradient(135deg,rgba(66,133,244,.08),rgba(52,168,83,.06));border:1px solid rgba(66,133,244,.2);border-radius:24px;padding:40px}
+.dale-title-row{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.dale-wordmark{font-family:var(--google);font-size:2.8rem;font-weight:700;letter-spacing:-1px}
+.dale-wordmark .d{color:var(--g-blue)}.dale-wordmark .a{color:var(--g-red)}.dale-wordmark .l{color:var(--g-yellow)}.dale-wordmark .e{color:var(--g-green)}
+.dale-tagline{font-size:1.14rem;color:var(--txt2);margin-bottom:28px;line-height:1.5}
+.dale-items{display:flex;flex-direction:column;gap:14px}
+.dale-item{display:flex;gap:14px;align-items:flex-start}
+.di-char{font-family:var(--google);font-size:1.6rem;font-weight:700;line-height:1;min-width:32px;flex-shrink:0}
+.di-content{}
+.di-word{font-size:1.15rem;font-weight:800;margin-bottom:3px}
+.di-desc{font-size:1.05rem;color:var(--txt2);line-height:1.55}
+.dale-quote{margin-top:28px;padding:18px 22px;background:rgba(255,255,255,.04);border-radius:12px;font-size:1.15rem;color:var(--txt2);line-height:1.6;font-style:italic;border-left:3px solid var(--g-green)}
+
+/* ══════════ §5 CAMINO ══════════ */
+#camino{background:var(--ink)}
+.camino-title{font-family:var(--google);font-size:clamp(3.5rem,5vw,5.5rem);font-weight:700;letter-spacing:-2.5px;line-height:1;margin-bottom:12px}
+.camino-sub{font-size:clamp(1.5rem,1.8vw,1.7rem);color:var(--txt2);max-width:600px;line-height:1.7;margin-bottom:56px;font-weight:300}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.phase{background:var(--surf);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:36px 28px;position:relative;overflow:hidden;transition:all .3s}
+.phase:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.15);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.phase::after{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.ph1::after{background:var(--g-blue)}.ph2::after{background:var(--g-yellow)}.ph3::after{background:var(--g-green)}
+.phase-num{font-family:var(--mono);font-size:.85rem;letter-spacing:3px;color:var(--txt2);text-transform:uppercase;margin-bottom:14px}
+.phase-name{font-family:var(--google);font-size:1.8rem;font-weight:700;letter-spacing:-.5px;margin-bottom:12px}
+.ph1 .phase-name{color:var(--g-blue)}.ph2 .phase-name{color:var(--g-yellow)}.ph3 .phase-name{color:var(--g-green)}
+.phase-scope{font-size:1.3rem;font-weight:700;margin-bottom:10px}
+.phase-desc{font-size:1.1rem;color:var(--txt2);line-height:1.65;margin-bottom:20px}
+.phase-items{display:flex;flex-direction:column;gap:7px}
+.pi{font-size:1rem;color:var(--txt2);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.pi::before{content:'→';flex-shrink:0;font-family:var(--mono)}
+.ph1 .pi::before{color:var(--g-blue)}.ph2 .pi::before{color:var(--g-yellow)}.ph3 .pi::before{color:var(--g-green)}
+.phase-open{margin-top:20px;padding:14px;background:rgba(255,255,255,.03);border-radius:10px;font-size:1rem;font-style:italic;line-height:1.5}
+
+/* ══════════ §6 CTA ══════════ */
+#cta{background:var(--ink2);text-align:center;align-items:center}
+.cta-bg{position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% 50%,rgba(66,133,244,.07),transparent);pointer-events:none}
+.cta-content{position:relative;z-index:2;max-width:900px;width:100%}
+.cta-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:48px}
+.cta-brand-name{font-family:var(--google);font-size:1.3rem;font-weight:700}
+.cta-title{font-family:var(--google);font-size:clamp(3rem,8vw,7rem);font-weight:700;letter-spacing:-4px;line-height:.95;margin-bottom:24px}
+.cta-title .w1{color:var(--g-blue)}.cta-title .w2{color:var(--g-red)}.cta-title .w3{color:var(--g-yellow)}.cta-title .w4{color:var(--g-green)}
+.cta-desc{font-size:clamp(1.1rem,2vw,1.4rem);color:var(--txt2);max-width:560px;margin:0 auto 52px;line-height:1.7;font-weight:300}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--ink3);border-top:1px solid rgba(255,255,255,.05);padding:32px 56px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.ft-brand{font-family:var(--google);font-weight:700;font-size:.95rem}
+.ft-right{font-family:var(--mono);font-size:.72rem;color:var(--txt3)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  section{padding:90px 32px 64px}
+  .oport-layout,.equipo-layout{grid-template-columns:1fr}
+  .tech-story{grid-template-columns:1fr 1fr}
+  .phases{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  nav{padding:13px 20px}
+  .tech-story{grid-template-columns:1fr}
+  .team-row{grid-template-columns:1fr}
+  .ide-body{grid-template-columns:1fr}
+  .ide-sidebar,.ide-chat{display:none}
+  .start-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="pbar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-pips">
+      <div class="g-pip" style="width:9px;height:9px;background:var(--g-blue)"></div>
+      <div class="g-pip" style="width:9px;height:9px;background:var(--g-red)"></div>
+      <div class="g-pip" style="width:9px;height:9px;background:var(--g-yellow)"></div>
+      <div class="g-pip" style="width:9px;height:9px;background:var(--g-green)"></div>
+    </div>
+    SymbioTIC
+  </div>
+  <div class="nav-right"><a href="/inicio-proyecto" target="_top" rel="noopener">Iniciar proyecto →</a></div>
+</nav>
+
+<!-- DOT NAVIGATION -->
+<div class="slide-counter">
+  <div class="sc-dot active" onclick="goTo('hero')"></div>
+  <div class="sc-dot" onclick="goTo('oportunidad')"></div>
+  <div class="sc-dot" onclick="goTo('solucion')"></div>
+  <div class="sc-dot" onclick="goTo('equipo')"></div>
+  <div class="sc-dot" onclick="goTo('camino')"></div>
+  <div class="sc-dot" onclick="goTo('cta')"></div>
+</div>
+
+<!-- ══ §1 HERO ══ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hb-grid"></div>
+    <div class="hb-glow1"></div>
+    <div class="hb-glow2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-pre">
+      <div class="g-bar-line">
+        <span style="background:var(--g-blue)"></span>
+        <span style="background:var(--g-red)"></span>
+        <span style="background:var(--g-yellow)"></span>
+        <span style="background:var(--g-green)"></span>
+      </div>
+      <div class="pill">SymbioTIC by UNIMINUTO</div>
+    </div>
+    <h1 class="hero-title">
+      Formula<br/>
+      <span class="t-blue">proyectos.</span><br/>
+      <span class="t-dim">Sin</span> límites<span class="t-green">.</span>
+    </h1>
+    <p class="hero-sub">Una herramienta que te asiste en la formulación de proyectos de investigación — y cuando quieras, homologa tu trabajo a cualquier metodología o convocatoria.</p>
+    <div class="hero-actions">
+      <a href="#oportunidad" class="btn-p">Ver la oportunidad →</a>
+      <a href="#solucion" class="btn-g">Cómo funciona</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ §2 OPORTUNIDAD ══ -->
+<section id="oportunidad">
+  <div class="oport-layout">
+    <div>
+      <span class="eyebrow reveal">01 — La oportunidad</span>
+      <h2 class="oport-title reveal d1">
+        Una idea.<br/>
+        <span class="ot-blue">Cualquier</span><br/>
+        convocatoria<span class="ot-green">.</span>
+      </h2>
+      <p class="oport-body reveal d2">Formular un proyecto es un proceso valioso — pero cambiar de convocatoria no debería significar empezar desde cero. Ahí está nuestra oportunidad.</p>
+      <div class="oport-highlight reveal d2">
+        Escribe tu proyecto una vez.<br/>Adapta a donde lo necesites.
+      </div>
+      <div class="format-badges reveal d3">
+        <div class="format-badge">
+          <div class="fb-bar" style="background:var(--g-blue)"></div>
+          <div>
+            <div class="fb-name">MinCiencias</div>
+            <div class="fb-desc">Convocatorias de ciencia y tecnología en Colombia</div>
+          </div>
+          <div class="fb-tag">🇨🇴 Colombia</div>
+        </div>
+        <div class="format-badge">
+          <div class="fb-bar" style="background:var(--g-yellow)"></div>
+          <div>
+            <div class="fb-name">Erasmus+ KA220</div>
+            <div class="fb-desc">Asociaciones de cooperación educativa — Unión Europea</div>
+          </div>
+          <div class="fb-tag">🇪🇺 UE</div>
+        </div>
+        <div class="format-badge">
+          <div class="fb-bar" style="background:var(--g-green)"></div>
+          <div>
+            <div class="fb-name">Metodología MGA</div>
+            <div class="fb-desc">Marco de inversión pública — adoptado por DNP y otras instituciones con sus propios formatos</div>
+          </div>
+          <div class="fb-tag">Flexible</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d2">
+      <div class="oport-card">
+        <div class="oc-title">¿Cómo funciona la homologación?</div>
+        <div class="oc-sub">Tu proyecto ya está escrito. Solo dices a dónde quieres llevarlo.</div>
+        <div class="oc-flow">
+          <div class="oc-step">
+            <div class="oc-step-num">01</div>
+            <div class="oc-step-text"><strong>Formulas tu proyecto</strong> en el entorno de SymbioTIC, con asistencia de IA en cada sección.</div>
+          </div>
+          <div class="oc-step">
+            <div class="oc-step-num">02</div>
+            <div class="oc-step-text"><strong>Seleccionas la metodología o convocatoria</strong> a la que quieres aplicar — MinCiencias, Erasmus, MGA institucional u otra.</div>
+          </div>
+          <div class="oc-step">
+            <div class="oc-step-num">03</div>
+            <div class="oc-step-text"><strong>Gemini analiza las diferencias</strong> entre formatos, rellena los campos nuevos, adapta la terminología y preserva tu voz.</div>
+          </div>
+          <div class="oc-step">
+            <div class="oc-step-num">04</div>
+            <div class="oc-step-text"><strong>Exportas el documento</strong> listo para enviar — PDF, Word o directamente a tu Drive.</div>
+          </div>
+        </div>
+        <div class="oc-gemini-note">
+          <div class="ogn-label">✦ Powered by</div>
+          <div class="ogn-text"><strong>Gemini</strong> es fundamental aquí — entiende la lógica de cada metodología y traduce tu proyecto sin perder rigurosidad ni contexto.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ §3 SOLUCIÓN ══ -->
+<section id="solucion">
+  <div class="sol-header reveal">
+    <span class="eyebrow">02 — La herramienta</span>
+    <h2 class="sol-title">Tu idea.<br/><span class="st-blue">Cualquier formato.</span><br/><span class="st-green">En minutos.</span></h2>
+    <p class="sol-sub-text">Un entorno de trabajo inteligente — como un editor avanzado, pero diseñado para proyectos de investigación. Conversacional, riguroso y flexible.</p>
+  </div>
+
+  <!-- IDE -->
+  <div class="ide-wrap reveal d2" id="live-ide">
+    <div class="ide-frame">
+      <div class="ide-bar">
+        <div class="wm" style="background:#ff5f57"></div>
+        <div class="wm" style="background:#febc2e"></div>
+        <div class="wm" style="background:#28c840"></div>
+        <div class="ide-bar-title">SymbioTIC IDE — proyecto_minciencias.symb</div>
+        <div class="ide-bar-badge">IA activa</div>
+      </div>
+      <div class="ide-body">
+        <!-- Sidebar -->
+        <div class="ide-sidebar">
+          <div class="ids-sec">Workspace</div>
+          <div class="ids-file act"><div class="ids-dot" style="background:var(--g-blue)"></div>minciencias_24.symb</div>
+          <div class="ids-bar"><div class="ids-fill" style="background:var(--g-blue);width:82%"></div></div>
+          <div class="ids-file"><div class="ids-dot" style="background:var(--g-yellow)"></div>erasmus_KA220.symb</div>
+          <div class="ids-bar"><div class="ids-fill" style="background:var(--g-yellow);width:55%"></div></div>
+          <div class="ids-file"><div class="ids-dot" style="background:var(--g-green)"></div>mga_dnp_v2.symb</div>
+          <div class="ids-bar"><div class="ids-fill" style="background:var(--g-green);width:28%"></div></div>
+          <div class="ids-sec" style="margin-top:12px">Ideas</div>
+          <div class="ids-file"><div class="ids-dot" style="background:var(--txt3)"></div>audio_idea_lunes.m4a</div>
+          <div class="ids-file"><div class="ids-dot" style="background:var(--txt3)"></div>gemini_chat_link</div>
+          <div class="ids-file"><div class="ids-dot" style="background:var(--txt3)"></div>colaboradores/</div>
+        </div>
+        <!-- Editor -->
+        <div class="ide-editor">
+          <div class="particles">
+            <div class="p-line" style="background:linear-gradient(90deg,transparent,var(--g-blue),transparent)"></div>
+            <div class="p-line" style="background:linear-gradient(90deg,transparent,var(--g-green),transparent);animation-delay:.8s"></div>
+            <div class="p-line" style="background:linear-gradient(90deg,transparent,var(--g-yellow),transparent);animation-delay:1.6s"></div>
+          </div>
+          <div class="doc-page" id="live-doc">
+            <div class="doc-hdr">
+              <div class="doc-logo"></div>
+              <div>
+                <div class="doc-fmt">MinCiencias — Convocatoria 2024</div>
+                <div class="doc-fmt-sub">Sección 3 de 7 — generando…</div>
+              </div>
+            </div>
+            <div class="doc-title typing" style="width:60%;background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,.05))"></div>
+            <div class="doc-ln" style="width:88%;background:rgba(255,255,255,.1)"></div>
+            <div class="doc-ln" style="width:72%;background:rgba(255,255,255,.07)"></div>
+            <div class="doc-ln" style="width:55%;background:rgba(255,255,255,.05)"></div>
+            <div class="doc-sec">Objetivo general</div>
+            <div class="doc-field">
+              <div class="doc-fl">Descripción</div>
+              <div class="doc-fc" id="f1" style="width:0%;background:rgba(66,133,244,.35)"></div>
+            </div>
+            <div class="doc-field">
+              <div class="doc-fl">Indicadores de logro</div>
+              <div class="doc-fc" id="f2" style="width:0%;background:rgba(52,168,83,.3)"></div>
+            </div>
+            <div class="doc-sec" style="margin-top:14px">Marco metodológico</div>
+            <div class="doc-ln" style="width:80%;background:rgba(255,255,255,.08)"></div>
+            <div class="doc-ln" style="width:65%;background:rgba(66,133,244,.2)"></div>
+            <div class="doc-score">
+              <div class="ds-dot"></div>
+              <span style="color:var(--g-green)">Viabilidad IA: 94%</span>
+              <div class="ai-cursor"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Chat -->
+        <div class="ide-chat">
+          <div class="chat-hdr">
+            <div class="chat-avatar">S</div>
+            <div>
+              <div class="chat-name">SymbioTIC AI</div>
+              <div class="chat-status">generando…</div>
+            </div>
+          </div>
+          <div class="chat-msgs" id="chat-feed">
+            <div class="msg u">Homologa esto a Erasmus+ KA220</div>
+            <div class="msg a"><strong>Análisis completo</strong>94% de compatibilidad. Completo 3 campos faltantes automáticamente.</div>
+            <div class="msg u">Importa mi conversación de Gemini</div>
+            <div class="msg a"><strong>Ideas importadas</strong>Extraje 4 ideas clave de tu chat. ¿Las integro al objetivo general?</div>
+            <div class="typing"><span></span><span></span><span></span></div>
+          </div>
+          <div class="chat-input">
+            <div class="ci-fake">Habla o escribe…</div>
+            <div class="ci-btn"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tech story cards -->
+  <div class="tech-story reveal d3">
+    <div class="ts-card tc1">
+      <div class="ts-phase">Hoy — Core</div>
+      <div class="ts-tool">Gemini + GCP</div>
+      <div class="ts-desc">IA conversacional y almacenamiento en nube. La base que funciona desde el primer día.</div>
+    </div>
+    <div class="ts-card tc2">
+      <div class="ts-phase">Próximamente</div>
+      <div class="ts-tool">Speech-to-Text</div>
+      <div class="ts-desc">Graba una idea en el carro. SymbioTIC la convierte en borrador estructurado.</div>
+    </div>
+    <div class="ts-card tc3">
+      <div class="ts-phase">Al escalar</div>
+      <div class="ts-tool">BigQuery</div>
+      <div class="ts-desc">Cuando gestionemos grandes volúmenes de datos: viabilidad, estadísticas y scoring de proyectos.</div>
+    </div>
+    <div class="ts-card tc4">
+      <div class="ts-phase">Ecosistema</div>
+      <div class="ts-tool">Firebase + GCSR</div>
+      <div class="ts-desc">App móvil y colaboración en equipo — cuando el proyecto crezca más allá del escritorio.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ §4 EQUIPO + DALE ══ -->
+<section id="equipo">
+  <div class="equipo-layout">
+    <div>
+      <span class="eyebrow reveal">03 — Quiénes somos</span>
+      <h2 class="eq-title reveal d1">SymbioTIC<br/><span style="color:var(--txt2);font-size:.55em;letter-spacing:-1px">by UNIMINUTO</span></h2>
+      <p class="eq-sub reveal d2">Una startup nacida en la academia. Conocemos el proceso de formulación desde adentro — porque lo hemos vivido.</p>
+      <div class="team-row reveal d3">
+        <div class="tc">
+          <div class="tc-av" style="background:rgba(66,133,244,.15);color:var(--g-blue)">T</div>
+          <div class="tc-name">Ingeniería</div>
+          <div class="tc-role" style="color:var(--g-blue)">Engineering & AI</div>
+          <div class="tc-bio">Arquitectura del sistema e integración con Gemini y GCP.</div>
+        </div>
+        <div class="tc">
+          <div class="tc-av" style="background:rgba(52,168,83,.15);color:var(--g-green)">I</div>
+          <div class="tc-name">Investigación</div>
+          <div class="tc-role" style="color:var(--g-green)">Domain Experts</div>
+          <div class="tc-bio">Expertos en MinCiencias, Erasmus y MGA. Garantes de la rigurosidad.</div>
+        </div>
+        <div class="tc">
+          <div class="tc-av" style="background:rgba(251,188,4,.15);color:var(--g-yellow)">N</div>
+          <div class="tc-name">Negocio</div>
+          <div class="tc-role" style="color:var(--g-yellow)">Strategy</div>
+          <div class="tc-bio">Modelo, alianzas institucionales y crecimiento.</div>
+        </div>
+        <div class="tc">
+          <div class="tc-av" style="background:rgba(234,67,53,.15);color:var(--g-red)">D</div>
+          <div class="tc-name">Diseño UX</div>
+          <div class="tc-role" style="color:var(--g-red)">Experience</div>
+          <div class="tc-bio">Lo complejo, simple. Lo técnico, humano.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DALE -->
+    <div class="dale-wrap reveal d2">
+      <div class="dale-title-row">
+        <div class="dale-wordmark"><span class="d">D</span><span class="a">.</span><span class="l">A</span><span class="e">.</span><span class="d">L</span><span class="a">.</span><span class="l">E</span></div>
+      </div>
+      <p class="dale-tagline">Nuestra filosofía. Un modelo propio que reinventa cómo se toman decisiones basadas en datos.</p>
+      <div class="dale-items">
+        <div class="dale-item">
+          <div class="di-char" style="color:var(--g-blue)">D</div>
+          <div class="di-content">
+            <div class="di-word">Datos — La materia prima</div>
+            <div class="di-desc">Todo comienza con información. Datos reales en contextos que puedes entender y usar.</div>
+          </div>
+        </div>
+        <div class="dale-item">
+          <div class="di-char" style="color:var(--g-red)">A</div>
+          <div class="di-content">
+            <div class="di-word">Análisis — El proceso</div>
+            <div class="di-desc">La pregunta correcta vale más que mil gráficos. Te guiamos para extraer lo que importa.</div>
+          </div>
+        </div>
+        <div class="dale-item">
+          <div class="di-char" style="color:var(--g-yellow)">L</div>
+          <div class="di-content">
+            <div class="di-word">Lúdica — El método</div>
+            <div class="di-desc">Aprender jugando no es solo para niños. El error en un juego es una lección, no un fracaso.</div>
+          </div>
+        </div>
+        <div class="dale-item">
+          <div class="di-char" style="color:var(--g-green)">E</div>
+          <div class="di-content">
+            <div class="di-word">Ejecución — La acción</div>
+            <div class="di-desc">Un insight sin acción es solo una buena idea desperdiciada. Decide y actúa.</div>
+          </div>
+        </div>
+      </div>
+      <div class="dale-quote">"No enseñamos herramientas. Desarrollamos el criterio para tomar mejores decisiones." — D.A.L.E</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ §5 CAMINO ══ -->
+<section id="camino">
+  <span class="eyebrow reveal">04 — El camino</span>
+  <h2 class="camino-title reveal d1">Paso a paso,<br/><span style="color:var(--g-blue)">desde aquí.</span></h2>
+  <p class="camino-sub reveal d2">La ambición es grande. El primer paso es local, concreto y alcanzable. Construimos desde UNIMINUTO hacia afuera.</p>
+  <div class="phases">
+    <div class="phase ph1 reveal d1">
+      <div class="phase-num">Fase 01</div>
+      <div class="phase-name">Validar</div>
+      <div class="phase-scope">En nuestra universidad</div>
+      <div class="phase-desc">Antes de escalar, entendemos qué funciona. Usamos SymbioTIC con investigadores, docentes y grupos de la misma UNIMINUTO.</div>
+      <div class="phase-items">
+        <div class="pi">Pruebas con usuarios reales del entorno académico</div>
+        <div class="pi">Corrección de flujos, errores y casos de uso reales</div>
+        <div class="pi">Refinamiento del motor de homologación con casos concretos</div>
+        <div class="pi">Primeros proyectos formulados y enviados a convocatoria</div>
+      </div>
+    </div>
+    <div class="phase ph2 reveal d2">
+      <div class="phase-num">Fase 02</div>
+      <div class="phase-name">Crecer</div>
+      <div class="phase-scope">Dentro de Colombia</div>
+      <div class="phase-desc">Con evidencia y una herramienta probada, abrimos a otras instituciones y grupos de investigación del país.</div>
+      <div class="phase-items">
+        <div class="pi">Alianzas con otras universidades y grupos de MinCiencias</div>
+        <div class="pi">Integración de Speech-to-Text y funcionalidades móviles</div>
+        <div class="pi">Panel para instituciones con múltiples formuladores</div>
+        <div class="pi">Primeros ingresos y modelo de suscripción activo</div>
+      </div>
+      <div class="phase-open">La puerta queda abierta para conectar ideas desde Gemini Notebook LM, chats previos o repositorios colaborativos.</div>
+    </div>
+    <div class="phase ph3 reveal d3">
+      <div class="phase-num">Fase 03</div>
+      <div class="phase-name">Expandir</div>
+      <div class="phase-scope">Hacia donde la evidencia nos lleve</div>
+      <div class="phase-desc">Con tracción real en Colombia, miramos hacia Latinoamérica y las convocatorias europeas donde ya operan nuestros formatos.</div>
+      <div class="phase-items">
+        <div class="pi">Expansión a ecosistemas de investigación de la región</div>
+        <div class="pi">BigQuery para análisis masivo de convocatorias y viabilidad</div>
+        <div class="pi">Panel para financiadores y evaluadores de convocatorias</div>
+        <div class="pi">Ecosistema completo: voz, móvil, colaboración y nube</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ §6 CTA FINAL ══ -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-content reveal">
+    <div class="cta-brand">
+      <div style="display:flex;gap:6px">
+        <div class="g-pip" style="width:11px;height:11px;background:var(--g-blue)"></div>
+        <div class="g-pip" style="width:11px;height:11px;background:var(--g-red)"></div>
+        <div class="g-pip" style="width:11px;height:11px;background:var(--g-yellow)"></div>
+        <div class="g-pip" style="width:11px;height:11px;background:var(--g-green)"></div>
+      </div>
+      <div class="cta-brand-name">SymbioTIC by UNIMINUTO</div>
+    </div>
+    <h2 class="cta-title">
+      El futuro<br/>de la
+      <span class="w1"> c</span><span class="w2">i</span><span class="w3">e</span><span class="w4">n</span><span class="w1">c</span><span class="w2">i</span><span class="w3">a</span><br/>se formula aquí.
+    </h2>
+    <p class="cta-desc">No es solo una herramienta. Es la infraestructura que faltaba para que una buena idea — sin importar de dónde venga — llegue a donde merece.</p>
+    <div class="cta-actions">
+      <a href="/inicio-proyecto" target="_top" rel="noopener" class="btn-p" style="padding:18px 44px;font-size:1.05rem">Iniciar proyecto →</a>
+      <a href="#hero" class="btn-g" style="padding:18px 44px;font-size:1.05rem">Ver de nuevo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-brand">
+    <span style="color:var(--g-blue)">Sym</span><span style="color:var(--g-green)">bio</span><span style="color:var(--g-yellow)">TIC</span>
+    <span style="color:var(--txt3);font-weight:300"> by UNIMINUTO</span>
+  </div>
+  <div class="ft-right">contacto@symbiotic.co · Hecho en Colombia 🇨🇴</div>
+</footer>
+
+<script>
+// PROGRESS BAR + DOT NAV
+const sections = ['hero','oportunidad','solucion','equipo','camino','cta'];
+const dots = document.querySelectorAll('.sc-dot');
+const pbar = document.getElementById('pbar');
+
+function updateNav(){
+  if(!pbar) return;
+  const scrollY = window.scrollY;
+  const total = document.body.scrollHeight - window.innerHeight;
+  const progress = total > 0 ? Math.min(100,scrollY/total*100) : 0;
+  pbar.style.width = progress + '%';
+  sections.forEach((id,i)=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    const rect = el.getBoundingClientRect();
+    if(rect.top <= window.innerHeight*.5 && rect.bottom > 0){
+      dots.forEach(d=>d.classList.remove('active'));
+      if(dots[i]) dots[i].classList.add('active');
+    }
+  });
+}
+window.addEventListener('scroll',updateNav,{passive:true});
+
+function goTo(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+
+// SCROLL REVEAL
+const revEls = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.07,rootMargin:'0px 0px -30px 0px'});
+revEls.forEach(el=>ro.observe(el));
+
+// LIVE DOC ANIMATION
+function animateDoc(){
+  setTimeout(()=>{ const e=document.getElementById('f1'); if(e){e.style.transition='width 2.5s ease';e.style.width='86%';}},800);
+  setTimeout(()=>{ const e=document.getElementById('f2'); if(e){e.style.transition='width 2.5s ease';e.style.width='70%';}},1800);
+}
+const ideObs = new IntersectionObserver(([e])=>{ if(e.isIntersecting) animateDoc(); },{threshold:.2});
+const ide = document.getElementById('live-ide');
+if(ide) ideObs.observe(ide);
+
+// CHAT LOOP
+const msgs=[
+  {t:'u',text:'Exporta el documento a PDF y envíame el enlace'},
+  {t:'a',text:'Documento exportado a PDF. Copia el enlace de tu Drive o recíbelo en Gmail.',label:'Exportación lista'},
+  {t:'u',text:'Pega este link de Gemini Notebook: gemini.google/...'},
+  {t:'a',text:'Ideas extraídas. Encontré 3 puntos clave relevantes para tu objetivo. ¿Las integro?',label:'Ideas importadas'},
+];
+let mi=0;
+function addMsg(){
+  const feed=document.getElementById('chat-feed');
+  if(!feed) return;
+  const dots=feed.querySelector('.typing');
+  if(dots) dots.remove();
+  const m=msgs[mi%msgs.length];
+  const d=document.createElement('div');
+  d.className='msg '+m.t;
+  d.innerHTML=m.t==='a'?`<strong>${m.label}</strong>${m.text}`:m.text;
+  d.style.opacity='0';d.style.transform='translateY(8px)';
+  feed.appendChild(d);
+  setTimeout(()=>{d.style.transition='all .4s';d.style.opacity='1';d.style.transform='none';},50);
+  const t=document.createElement('div');
+  t.className='typing';t.innerHTML='<span></span><span></span><span></span>';
+  feed.appendChild(t);
+  feed.scrollTop=feed.scrollHeight;
+  mi++;
+}
+setInterval(addMsg,3800);
+
+</script>
+</body>
+</html>
